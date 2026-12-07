@@ -1,25 +1,24 @@
 // ---------------------------------------------------------------------------
-// Central content source for the portfolio. Swap these values (or replace
-// with a Firestore-backed fetch in lib/firebase.ts) to personalize the site.
+// Central content source for the portfolio. Edit the values below to
+// personalize the whole site.
 // ---------------------------------------------------------------------------
 
 export const SITE = {
   name: "Golam Kibria",
-  role: "Software Engineer · AI Developer · Entrepreneur",
+  role: "Software Engineer · Laravel · React · AI Integration",
   tagline: "I build fast, intelligent, and beautifully engineered products.",
-  url: "https://golamkibria.vercel.app/",
-  email: "golam.kibria.forge@gmail.com",
-  location: "Dhaka, Bangladesh",
+  url: "https://golamkibria.vercel.app",
+  email: "mdgkibria3@gmail.com",
+  location: "Bangladesh",
   availability: "Available for select freelance & full-time roles",
   description:
-    "Portfolio of Golam Kibria — a software engineer and AI developer specializing in full-stack web applications, machine learning products, and automation systems.",
+    "Portfolio of Golam Kibria — a software engineer specializing in PHP/Laravel backends, React/TypeScript frontends, and AI-powered features built with LLM APIs and RAG.",
 };
 
 export const SOCIAL_LINKS = [
   { label: "GitHub", href: "https://github.com/golamkibria", icon: "github" },
   { label: "LinkedIn", href: "https://linkedin.com/in/golamkibria", icon: "linkedin" },
-  { label: "X / Twitter", href: "https://x.com/golamkibria", icon: "twitter" },
-  { label: "Email", href: "mailto:golam.kibria.forge@gmail.com", icon: "mail" },
+  { label: "Email", href: "mailto:mdgkibria3@gmail.com", icon: "mail" },
 ] as const;
 
 export const NAV_LINKS = [
@@ -28,7 +27,6 @@ export const NAV_LINKS = [
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
   { label: "Services", href: "#services" },
-  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "#contact" },
 ] as const;
 
@@ -39,9 +37,9 @@ export const TYPING_ROLES = [
 
 export const ABOUT = {
   story: [
-    "I discovered my passion for software development by turning ideas into real, working products. What started as a curiosity quickly became a deep interest in building thoughtful, reliable, and meaningful digital experiences.",
-    "Today, I design and build production-ready web applications that combine clean engineering with modern technologies, from scalable full-stack platforms to intelligent solutions powered by AI.",
-    "I care deeply about craft — the kind of detail that most users never consciously notice, but always feel. For me, great software isn't just about making something work; it's about making it intuitive, reliable, and genuinely valuable.",
+    "I'm a software engineer at Bistech, where I design and build backend services and REST APIs with PHP/Laravel, backed by MySQL/PostgreSQL and Redis, and ship responsive React/TypeScript interfaces on top of them.",
+    "I also have two years of freelance experience delivering websites and web applications for local businesses across Bangladesh — from requirements and schema design to hosting, deployment, and ongoing maintenance.",
+    "I'm comfortable owning features end to end: requirements, schema design, API, UI, testing, and Docker-based deployment. Right now I'm actively building AI-powered features with LLM APIs and RAG to make products smarter and faster to use.",
   ],
   mission:
     "To build technology that is fast, humane, and quietly powerful — software that gets out of the way and lets people do their best work.",
@@ -54,91 +52,110 @@ export const EDUCATION = [
     degree: "B.Sc. in Computer Science & Engineering",
     institution: "IUBAT - International University of Business Agriculture and Technology",
     period: "2019 — 2023",
-    detail: "Focus on distributed systems, algorithms, and applied machine learning.",
+    detail: "Computer science fundamentals: DSA, OOP, SOLID, design patterns, and system design.",
   },
 ];
 
 export const ACHIEVEMENTS = [
-  { title: "50+ Products Shipped", detail: "Across web, AI, and automation domains for startups and enterprises." },
-  { title: "1M+ Users Reached", detail: "Cumulative reach of production systems architected and led." },
-  { title: "Open Source Maintainer", detail: "Maintain widely-used developer tooling with 5k+ combined GitHub stars." },
-  { title: "Community Speaker", detail: "Talks on system design and applied AI at regional tech conferences." },
+  { title: "2 Years Freelancing", detail: "Delivered websites and web apps for local businesses, from requirements to launch." },
+  { title: "Full-Time Engineer", detail: "Software Engineer at Bistech building Laravel APIs and React/TypeScript interfaces." },
+  { title: "End-to-End Ownership", detail: "Schema design, API, UI, testing, Docker-based deployment, and CI/CD." },
+  { title: "AI-Powered Features", detail: "LLM API integration and a RAG-based document Q&A assistant." },
 ];
 
 export const TIMELINE = [
   {
-    year: "2026 — Present",
-    title: "Founder & Principal Engineer",
-    org: "Novusio",
-    description:
-      "Advising startups on AI product strategy and architecture; building production-grade MVPs end-to-end.",
-  },
-  {
-    year: "2023 — 2026",
+    type: "work",
+    year: "Present",
     title: "Software Engineer",
-    org: "Tech Company",
+    org: "Bistech",
     description:
-      "Owned core backend services powering the company's flagship product; shipped 40+ features to production.",
+      "Design and build backend services and REST APIs with PHP/Laravel (MySQL/PostgreSQL, Redis), queue-based background processing, React/TypeScript interfaces, and Docker/CI-CD deployments.",
   },
   {
+    type: "work",
+    year: "2 Years",
+    title: "Freelance Full-Stack Developer",
+    org: "Self-employed",
+    description:
+      "Delivered websites and web applications for local businesses, including amarasignature.com and exportclub-bd, from requirements to launch, plus hosting, deployment, and maintenance.",
+  },
+  {
+    type: "education",
     year: "2019 — 2023",
-    title: "B.Sc. Computer Science",
+    title: "B.Sc. in Computer Science & Engineering",
     org: "IUBAT - International University of Business Agriculture and Technology",
-    description: "Graduated with a strong foundation in software development, problem-solving, and building practical digital solutions.",
+    description: "Dhaka, Bangladesh",
   },
 ] as const;
 
 export type SkillCategory = {
   category: string;
   description: string;
-  skills: { name: string; level: number }[];
+  skills: string[];
 };
 
 export const SKILLS: SkillCategory[] = [
   {
-    category: "Frontend",
-    description: "Crafting fast, accessible, delightful interfaces.",
-    skills: [
-      { name: "React / Next.js", level: 96 },
-      { name: "TypeScript", level: 94 },
-      { name: "Tailwind CSS", level: 95 },
-      { name: "Framer Motion / GSAP", level: 88 },
-    ],
-  },
-  {
     category: "Backend",
-    description: "Reliable, scalable systems and APIs.",
+    description: "Reliable, maintainable server-side systems and APIs.",
     skills: [
-      { name: "Node.js / Express", level: 93 },
-      { name: "PostgreSQL", level: 88 },
-      { name: "Firebase / Firestore", level: 90 },
-      { name: "GraphQL / REST", level: 89 },
+      "PHP 8+",
+      "Laravel",
+      "REST API design",
+      "Redis",
+      "Queues & background jobs",
+      "Authentication & authorization",
     ],
   },
   {
-    category: "AI & ML",
-    description: "Applied machine learning and LLM engineering.",
+    category: "Frontend",
+    description: "Responsive, fast interfaces that consume the APIs.",
+    skills: ["HTML5", "CSS3", "JavaScript (ES6+)", "TypeScript", "React", "Tailwind CSS"],
+  },
+  {
+    category: "Databases",
+    description: "Well-designed schemas and efficient queries.",
     skills: [
-      { name: "LLM Orchestration", level: 92 },
-      { name: "Python / PyTorch", level: 85 },
-      { name: "Vector Databases", level: 87 },
-      { name: "RAG Pipelines", level: 90 },
+      "MySQL",
+      "PostgreSQL",
+      "Redis",
+      "Database design & normalization",
+      "Query optimization",
     ],
   },
   {
-    category: "DevOps & Tools",
-    description: "Shipping and scaling with confidence.",
+    category: "DevOps & Infrastructure",
+    description: "Shipping and running software with confidence.",
+    skills: ["Linux", "Docker", "Git", "CI/CD", "Nginx", "Cloud deployment"],
+  },
+  {
+    category: "Software Engineering",
+    description: "Solid fundamentals behind every feature.",
     skills: [
-      { name: "Docker / CI-CD", level: 88 },
-      { name: "AWS / GCP", level: 84 },
-      { name: "Git / GitHub Actions", level: 95 },
-      { name: "Vercel / Edge", level: 91 },
+      "DSA",
+      "OOP",
+      "SOLID",
+      "Design patterns",
+      "System design",
+      "Testing",
+      "Application security",
+    ],
+  },
+  {
+    category: "AI & Modern Tooling",
+    description: "Making products smarter with LLMs.",
+    skills: [
+      "LLM API integration",
+      "Prompt engineering",
+      "RAG fundamentals",
+      "AI-assisted development workflows",
     ],
   },
 ];
 
 export const DEV_TOOLS = [
-  "VS Code", "Cursor", "Figma", "Postman", "Linear", "Notion", "Vercel", "Docker",
+  "Laravel", "Docker", "Git", "Nginx", "Redis", "PostgreSQL", "MySQL", "GitHub Actions", "PHPUnit",
 ];
 
 export type Project = {
@@ -148,7 +165,7 @@ export type Project = {
   description: string;
   image: string;
   tags: string[];
-  category: "Web App" | "AI / ML" | "Automation" | "Mobile";
+  category: "Web App" | "AI / ML" | "Backend";
   github?: string;
   demo?: string;
   metrics: { label: string; value: string }[];
@@ -157,254 +174,149 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
-    slug: "aether-analytics",
-    title: "Aether Analytics",
-    summary: "Real-time analytics platform processing 2M+ events/day.",
+    slug: "amara-signature",
+    title: "Amara Signature",
+    summary: "Live business website with an admin-managed backend.",
     description:
-      "A real-time analytics dashboard built for a fintech client, streaming and aggregating millions of events daily with sub-second latency using a custom ingestion pipeline.",
+      "Live business website built for a client, designed for a smooth customer experience and easy content management. Built a responsive, fast-loading storefront UI and an admin-managed backend for content and data, then optimized performance and SEO fundamentals and handled deployment and maintenance.",
     image: "/projects/placeholder-1.svg",
-    tags: ["Next.js", "TypeScript", "Kafka", "PostgreSQL", "Redis"],
+    tags: ["PHP/Laravel", "MySQL", "JavaScript", "Tailwind CSS", "Nginx"],
     category: "Web App",
-    github: "https://github.com/golamkibria/aether-analytics",
-    demo: "https://aether-analytics.example.com",
+    demo: "https://amarasignature.com",
     metrics: [
-      { label: "Events / day", value: "2M+" },
-      { label: "P95 latency", value: "180ms" },
-      { label: "Cost reduction", value: "38%" },
+      { label: "Type", value: "Client project" },
+      { label: "Role", value: "Full Stack" },
+      { label: "Status", value: "Live" },
     ],
     featured: true,
   },
   {
-    slug: "nova-ai-copilot",
-    title: "Nova AI Copilot",
-    summary: "An LLM-powered copilot for customer support teams.",
+    slug: "export-club-bd",
+    title: "Export Club BD",
+    summary: "Web platform for an export-focused business and its inquiries.",
     description:
-      "A RAG-based support copilot that reduced average response time by 64% for a 40-person support team, with a custom vector search pipeline over internal docs.",
+      "Web platform for an export-focused business to present its offerings and manage inquiries online. Developed structured pages, forms, and an admin workflow for handling business inquiries, with a mobile-first, cleanly designed interface.",
     image: "/projects/placeholder-2.svg",
-    tags: ["Python", "LangChain", "OpenAI", "Pinecone", "FastAPI"],
-    category: "AI / ML",
-    github: "https://github.com/golamkibria/nova-ai-copilot",
-    demo: "https://nova-copilot.example.com",
-    metrics: [
-      { label: "Response time", value: "-64%" },
-      { label: "Tickets / day", value: "1.2k" },
-      { label: "CSAT", value: "4.8/5" },
-    ],
-    featured: true,
-  },
-  {
-    slug: "flowsync-automation",
-    title: "FlowSync",
-    summary: "No-code workflow automation connecting 30+ SaaS tools.",
-    description:
-      "A Zapier-style automation engine with a visual builder, webhook triggers, and a plugin architecture supporting 30+ integrations, built for internal ops teams.",
-    image: "/projects/placeholder-3.svg",
-    tags: ["Next.js", "Firebase", "Node.js", "BullMQ"],
-    category: "Automation",
-    github: "https://github.com/golamkibria/flowsync",
-    demo: "https://flowsync.example.com",
-    metrics: [
-      { label: "Hours saved / mo", value: "300+" },
-      { label: "Integrations", value: "30+" },
-      { label: "Active workflows", value: "1.4k" },
-    ],
-    featured: true,
-  },
-  {
-    slug: "pulse-mobile",
-    title: "Pulse",
-    summary: "Cross-platform habit tracking app with offline-first sync.",
-    description:
-      "A mobile habit-tracking app with offline-first architecture, local-first data sync, and a lightweight insights engine surfacing behavioral trends.",
-    image: "/projects/placeholder-4.svg",
-    tags: ["React Native", "SQLite", "Firebase"],
-    category: "Mobile",
-    github: "https://github.com/golamkibria/pulse",
-    metrics: [
-      { label: "Downloads", value: "25k+" },
-      { label: "Rating", value: "4.7★" },
-    ],
-  },
-  {
-    slug: "ledger-vision",
-    title: "LedgerVision",
-    summary: "AI-powered invoice extraction & bookkeeping automation.",
-    description:
-      "Computer-vision + LLM pipeline that extracts structured line items from invoices and receipts and reconciles them automatically against ledgers.",
-    image: "/projects/placeholder-5.svg",
-    tags: ["Python", "OCR", "OpenAI", "PostgreSQL"],
-    category: "AI / ML",
-    github: "https://github.com/golamkibria/ledgervision",
-    metrics: [
-      { label: "Accuracy", value: "97.4%" },
-      { label: "Docs processed", value: "80k+" },
-    ],
-  },
-  {
-    slug: "gridwork",
-    title: "Gridwork",
-    summary: "Project management SaaS with real-time collaboration.",
-    description:
-      "A Linear-inspired project management tool with real-time multiplayer editing, keyboard-first navigation, and a command palette at its core.",
-    image: "/projects/placeholder-6.svg",
-    tags: ["Next.js", "Firestore", "WebSockets"],
+    tags: ["PHP/Laravel", "MySQL", "React", "Tailwind CSS"],
     category: "Web App",
-    demo: "https://gridwork.example.com",
+    demo: "https://exportclub-bd.com/",
     metrics: [
-      { label: "Teams", value: "120+" },
-      { label: "Uptime", value: "99.98%" },
+      { label: "Type", value: "Client project" },
+      { label: "Role", value: "Full Stack" },
+      { label: "Design", value: "Mobile-first" },
+    ],
+    featured: true,
+  },
+  {
+    slug: "ai-document-qa",
+    title: "AI Document Q&A Assistant",
+    summary: "RAG assistant that answers questions from your uploaded documents.",
+    description:
+      "Ask questions across uploaded documents and get LLM answers grounded in the retrieved sources. Built the ingestion pipeline (upload, text extraction, chunking, embeddings, and vector search with PostgreSQL/pgvector), queued heavy processing with Redis so large uploads never block the API, and delivered a React/TypeScript chat interface showing source citations alongside answers.",
+    image: "/projects/placeholder-3.svg",
+    tags: ["Laravel", "PostgreSQL + pgvector", "Redis Queues", "LLM API", "React", "TypeScript", "Docker"],
+    category: "AI / ML",
+    metrics: [
+      { label: "Vector search", value: "pgvector" },
+      { label: "Queues", value: "Redis" },
+      { label: "UI", value: "React + TS" },
+    ],
+    featured: true,
+  },
+  {
+    slug: "order-notification-platform",
+    title: "Scalable Order & Notification Platform",
+    summary: "Event-driven backend that processes orders and notifications reliably.",
+    description:
+      "Event-driven backend that processes orders and sends notifications reliably under load. Designed a layered architecture using SOLID principles and design patterns (repository, service, observer), used Redis queues with retries and idempotent jobs, added caching, rate limiting, and token-based API security, and containerized it with Docker with automated tests and deployment through a CI/CD pipeline.",
+    image: "/projects/placeholder-4.svg",
+    tags: ["Laravel", "MySQL", "Redis", "Docker", "Nginx", "GitHub Actions", "PHPUnit"],
+    category: "Backend",
+    metrics: [
+      { label: "Queues", value: "Redis" },
+      { label: "CI/CD", value: "GitHub Actions" },
+      { label: "Tests", value: "PHPUnit" },
+    ],
+  },
+  {
+    slug: "shamiul-traders",
+    title: "Shamiul Traders — Shop Management",
+    summary: "Shop management web app for a local retail business.",
+    description:
+      "A shop management web app built for a local trading business, covering point of sale, stock tracking, customer credit ledger, and reports. Built solo with Next.js and Firebase and installable as a PWA.",
+    image: "/projects/placeholder-5.svg",
+    tags: ["Next.js", "Firebase", "PWA"],
+    category: "Web App",
+    demo: "https://sm-shamiul-traders.web.app/",
+    metrics: [
+      { label: "Type", value: "PWA" },
+      { label: "Backend", value: "Firebase" },
+      { label: "Role", value: "Solo build" },
+    ],
+  },
+  {
+    slug: "adil-enterprise",
+    title: "Adil Enterprise — Construction Accounting",
+    summary: "Accounting and labour management for a construction contractor.",
+    description:
+      "An admin-controlled accounting and labour management system built for a construction contractor, with a bilingual (Bangla/English) interface and invite-only accounts. Built solo with Next.js, Node.js, and Firebase, deployed on Vercel.",
+    image: "/projects/placeholder-6.svg",
+    tags: ["Next.js", "Node.js", "Firebase", "Vercel"],
+    category: "Web App",
+    demo: "https://atik-construction.vercel.app/",
+    metrics: [
+      { label: "Access", value: "Admin-only" },
+      { label: "Language", value: "Bangla + English" },
+      { label: "Role", value: "Solo build" },
     ],
   },
 ];
 
-export const PROJECT_CATEGORIES = ["All", "Web App", "AI / ML", "Automation", "Mobile"] as const;
+export const PROJECT_CATEGORIES = ["All", "Web App", "AI / ML", "Backend"] as const;
+
 export const SERVICES = [
   {
-    title: "Web Development",
-    description: "Production-grade web apps built with modern frameworks, performance and accessibility first.",
-    icon: "code-2",
-  },
-  {
-    title: "AI Solutions",
-    description: "LLM-powered products, RAG pipelines, and applied ML systems tailored to your data.",
-    icon: "sparkles",
-  },
-  {
-    title: "Automation",
-    description: "Custom workflow automation that eliminates repetitive work and connects your tools.",
+    title: "Backend & API Development",
+    description: "PHP/Laravel backends and REST APIs with MySQL/PostgreSQL, authentication, and Redis-backed queues.",
     icon: "workflow",
   },
   {
-    title: "UI/UX Design",
-    description: "Interface design systems that feel premium, coherent, and effortless to use.",
+    title: "Full-Stack Web Applications",
+    description: "Responsive React/TypeScript and Tailwind CSS interfaces connected to APIs tailored to your workflow.",
+    icon: "code-2",
+  },
+  {
+    title: "Business Websites",
+    description: "Fast, SEO-friendly websites with an admin panel so you can manage your own content.",
     icon: "palette",
   },
   {
-    title: "Technical Consulting",
-    description: "Architecture reviews, technical due diligence, and hands-on advisory for founders.",
+    title: "AI Feature Integration",
+    description: "LLM API integration and RAG-based features that make your product smarter and faster to use.",
+    icon: "sparkles",
+  },
+  {
+    title: "Deployment & DevOps",
+    description: "Docker, CI/CD, Nginx/Linux configuration, cloud deployment, and ongoing maintenance.",
     icon: "compass",
   },
 ] as const;
+
 export const FAQS = [
   {
     q: "What kind of projects do you take on?",
-    a: "I focus on web applications, AI/LLM products, and automation systems — typically for startups and small-to-mid-size teams that need senior-level execution without a large in-house team.",
+    a: "Business websites and web applications, backend/API development with Laravel, and AI-powered features such as LLM integrations and RAG — from requirements all the way to deployment.",
   },
   {
-    q: "What's your typical engagement model?",
-    a: "Project-based fixed scope, retained monthly advisory, or fractional/contract full-time — depending on what the work calls for. We'll figure out the right fit on a call.",
+    q: "What's your tech stack?",
+    a: "PHP/Laravel, MySQL/PostgreSQL, and Redis on the backend; React, TypeScript, and Tailwind CSS on the frontend; Docker, Nginx, and CI/CD for deployment.",
   },
   {
-    q: "Do you work with early-stage startups?",
-    a: "Yes — I particularly enjoy 0-to-1 work: turning a rough idea into a production-ready MVP quickly, without cutting corners on architecture.",
+    q: "Do you handle hosting and maintenance?",
+    a: "Yes. For the projects I deliver, I handle hosting, Nginx/Linux configuration, deployment, and ongoing maintenance.",
   },
   {
     q: "How do we get started?",
-    a: "Reach out through the contact form with a short brief. I'll respond within 1-2 business days to schedule an intro call.",
-  },
-];
-
-export const BLOG_CATEGORIES = ["All", "Engineering", "AI", "Career", "Product"] as const;
-
-export type BlogPost = {
-  slug: string;
-  title: string;
-  excerpt: string;
-  category: (typeof BLOG_CATEGORIES)[number];
-  date: string;
-  readTime: string;
-  cover: string;
-  featured?: boolean;
-  content: string;
-};
-
-export const BLOG_POSTS: BlogPost[] = [
-  {
-    slug: "scaling-realtime-systems",
-    title: "Lessons from Scaling a Real-Time Analytics System",
-    excerpt: "What broke, what we learned, and the architecture that finally held under 2M events a day.",
-    category: "Engineering",
-    date: "2026-05-12",
-    readTime: "8 min read",
-    cover: "/blog/placeholder-1.svg",
-    featured: true,
-    content: `## The problem
-
-When our ingestion pipeline first hit real production traffic, it fell over within hours. Here's what we changed, in order of impact.
-
-### 1. Backpressure, not buffering
-
-Our first instinct was to buffer everything and hope consumers caught up. That just delayed the failure. Once we added real backpressure signals between producers and consumers, the system degraded gracefully instead of falling over.
-
-### 2. Partitioning by tenant, not by time
-
-Time-based partitioning looked elegant on a whiteboard and fell apart under uneven tenant load. Partitioning by tenant ID (with a consistent-hash fallback for noisy neighbors) fixed our hot-shard problem almost overnight.
-
-### 3. Idempotency everywhere
-
-At this scale, at-least-once delivery is the only realistic guarantee. Every consumer needed to be safely re-runnable, so we pushed idempotency keys all the way down to the database writes.
-
-## The result
-
-- P95 latency dropped from 1.4s to 180ms
-- Infrastructure cost fell 38% after right-sizing consumers
-- Zero pipeline-related incidents in the following two quarters
-
-The biggest lesson: most scaling problems are architecture problems wearing a performance costume.`,
-  },
-  {
-    slug: "rag-pipelines-production",
-    title: "Taking RAG Pipelines from Demo to Production",
-    excerpt: "The unglamorous but critical steps between a slick prototype and a system users trust.",
-    category: "AI",
-    date: "2026-03-02",
-    readTime: "10 min read",
-    cover: "/blog/placeholder-2.svg",
-    featured: true,
-    content: `## Demos lie
-
-A RAG demo with ten hand-picked documents will always look magical. Production is a different animal — messy documents, ambiguous queries, and users who ask questions your eval set never covered.
-
-### Chunking is the real bottleneck
-
-We spent more engineering time tuning chunk boundaries and overlap than on the retrieval model itself. Semantic chunking (rather than fixed-size) gave the single biggest quality jump.
-
-### Evaluate retrieval and generation separately
-
-Bundling both into one end-to-end score hides where failures actually happen. We built two eval suites: one purely for retrieval precision/recall, one for answer faithfulness given a fixed context.
-
-### Cite or don't answer
-
-For a support copilot, an unsupported answer is worse than no answer. Forcing the model to cite a source chunk — and refusing to answer when it can't — cut hallucination-related tickets dramatically.
-
-## What shipped
-
-The system now handles 1,200+ tickets a day with a 4.8/5 CSAT and a 64% reduction in average response time.`,
-  },
-  {
-    slug: "founder-engineer-mindset",
-    title: "The Founder-Engineer Mindset",
-    excerpt: "Why the best engineers I know think like founders — even when they aren't one.",
-    category: "Career",
-    date: "2026-01-18",
-    readTime: "6 min read",
-    cover: "/blog/placeholder-3.svg",
-    content: `## It's not about titles
-
-You don't need "founder" in your title to think like one. The trait that separates senior engineers from everyone else isn't raw skill — it's ownership of outcomes, not just tasks.
-
-### Ask "should we" before "how do we"
-
-Junior engineers optimize execution of a given spec. Senior engineers question the spec itself when it doesn't serve the actual goal.
-
-### Ship the smallest thing that teaches you something
-
-Founders don't build the whole product before talking to a user. The best engineers apply the same instinct to features: ship a thin slice, learn, iterate.
-
-### Default to transparency
-
-Founders live and die by how clearly they communicate constraints and tradeoffs to stakeholders. Do the same with your team — narrate your reasoning, not just your output.
-
-This mindset compounds. It's the difference between being a pair of hands and being someone a team can hand ambiguity to.`,
+    a: "Reach out through the contact form with a short brief. I'll respond within 1-2 business days.",
   },
 ];

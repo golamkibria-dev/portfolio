@@ -6,7 +6,7 @@ import { SectionHeading } from "@/components/common/section-heading";
 import { TIMELINE } from "@/lib/data";
 
 export function Experience() {
-  const roles = TIMELINE.filter((t) => t.title !== "B.Sc. Computer Science");
+  const roles = TIMELINE.filter((t) => t.type === "work");
 
   return (
     <section id="experience" className="relative py-24 sm:py-32">

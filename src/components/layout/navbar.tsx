@@ -86,9 +86,6 @@ export function Navbar() {
               <span className="text-xs">{isMac ? "⌘K" : "Ctrl K"}</span>
             </Button>
             <ThemeToggle />
-            <Button asChild size="sm" className="hidden sm:inline-flex">
-              <Link href="#contact">Hire Me</Link>
-            </Button>
             <Button
               variant="ghost"
               size="icon"
@@ -123,9 +120,6 @@ export function Navbar() {
                   {link.label}
                 </Link>
               ))}
-              <Button asChild size="sm" className="mt-1">
-                <Link href="#contact" onClick={() => setMobileOpen(false)}>Hire Me</Link>
-              </Button>
             </nav>
           </motion.div>
         )}

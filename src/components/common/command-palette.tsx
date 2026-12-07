@@ -1,22 +1,17 @@
 "use client";
 
-import { GithubIcon, LinkedinIcon } from "@/components/common/brand-icons";
-import { NAV_LINKS, SOCIAL_LINKS } from "@/lib/data";
-import * as DialogPrimitive from "@radix-ui/react-dialog";
-import * as VisuallyHidden from "@radix-ui/react-visually-hidden";
+import { useEffect, useState, useCallback } from "react";
+import { useRouter } from "next/navigation";
 import { Command } from "cmdk";
+import * as VisuallyHidden from "@radix-ui/react-visually-hidden";
+import * as DialogPrimitive from "@radix-ui/react-dialog";
 import {
-    Briefcase,
-    FolderGit2,
-    Mail,
-    MessageSquare,
-    Search,
-    Sun,
-    User, Wrench
+  User, Wrench, FolderGit2, Briefcase, MessageSquare, Sun,
+  Mail, Search,
 } from "lucide-react";
 import { useTheme } from "next-themes";
-import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { GithubIcon, LinkedinIcon } from "@/components/common/brand-icons";
+import { NAV_LINKS, SOCIAL_LINKS } from "@/lib/data";
 
 const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   About: User,
@@ -28,8 +23,7 @@ const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
 
 /**
  * Global command palette, toggled with Cmd/Ctrl+K. Lets visitors jump to any
- * section, toggle theme, open socials, or grab the résumé — all keyboard
- * accessible.
+ * section, toggle theme, or open socials — all keyboard accessible.
  */
 export function CommandPalette() {
   const [open, setOpen] = useState(false);
@@ -51,7 +45,8 @@ export function CommandPalette() {
   const go = useCallback(
     (href: string) => {
       setOpen(false);
-      if (href.endsWith(".pdf")) window.open(href, "_blank");
+      if (href.startsWith("http")) window.open(href, "_blank", "noopener,noreferrer");
+      else if (href.startsWith("mailto:")) window.location.href = href;
       else if (href.startsWith("/")) router.push(href);
       else {
         const el = document.querySelector(href);
@@ -111,7 +106,6 @@ export function CommandPalette() {
                   <Sun className="h-4 w-4 text-accent" />
                   Toggle theme
                 </Command.Item>
-
               </Command.Group>
 
               <Command.Group heading="Social" className="px-2 py-1.5 text-xs font-medium text-muted-foreground [&_[cmdk-group-heading]]:mb-1">

@@ -2,12 +2,9 @@
 
 import { TypingText } from "@/components/common/typing-text";
 import { ParticleField } from "@/components/three/particle-field";
-import { Button } from "@/components/ui/button";
 import { SITE, TYPING_ROLES } from "@/lib/data";
 import { motion, type Variants } from "framer-motion";
-import { ArrowRight, Sparkles } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
+import { Sparkles } from "lucide-react";
 
 const container: Variants = {
   hidden: {},
@@ -48,50 +45,9 @@ export function Hero() {
           </motion.p>
 
           <motion.p variants={item} className="mt-5 max-w-2xl text-balance text-muted-foreground sm:text-lg">
-            Hi, I&apos;m {SITE.name} — I design and ship full-stack web applications, applied AI systems, and automation
-            that move fast, scale well, and hold up under real usage.
+            Hi, I&apos;m {SITE.name} — a software engineer building production web applications with PHP/Laravel
+            and React/TypeScript, and adding AI-powered features with LLM APIs and RAG.
           </motion.p>
-
-          <motion.div variants={item} className="mt-10 flex flex-col items-center gap-3 sm:flex-row">
-            <Button asChild size="lg" className="group">
-              <Link href="#contact">
-                Hire Me
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </Button>
-            <Button asChild size="lg" variant="secondary">
-              <Link href="#projects">View Projects</Link>
-            </Button>
-
-          </motion.div>
-
-          <motion.div variants={item} className="relative mt-16 sm:mt-20">
-            <div className="absolute inset-0 -z-10 rounded-full bg-gradient-brand opacity-30 blur-3xl" />
-
-            {/* Slowly rotating gradient ring */}
-            <motion.div
-              className="absolute -inset-1.5 rounded-full"
-              style={{ background: "conic-gradient(from 0deg, #3b82f6, #a855f7, #ec4899, #3b82f6)" }}
-              animate={{ rotate: 360 }}
-              transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-              aria-hidden="true"
-            />
-
-            <div className="relative h-32 w-32 overflow-hidden rounded-full border-4 border-background transition-transform duration-500 hover:scale-105 sm:h-40 sm:w-40">
-  <Image
-    src="/profile.jpg"
-    alt="Golam Kibria"
-    fill
-    priority
-    sizes="160px"
-    className="rounded-full object-cover object-top"
-  />
-</div>
-<span
-  className="absolute bottom-1 right-1 z-10 h-4 w-4 rounded-full border-2 border-background bg-success sm:h-5 sm:w-5"
-  aria-hidden="true"
-/>
-          </motion.div>
         </motion.div>
       </div>
 

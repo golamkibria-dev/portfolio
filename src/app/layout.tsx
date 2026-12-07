@@ -26,8 +26,8 @@ export const metadata: Metadata = {
   },
   description: SITE.description,
   keywords: [
-    "Golam Kibria", "Software Engineer", "AI Developer", "Full-Stack Developer",
-    "Next.js Developer", "Portfolio", "Web Development", "Machine Learning",
+    "Golam Kibria", "Software Engineer", "Laravel Developer", "Full-Stack Developer",
+    "PHP Developer", "React Developer", "AI Integration", "Portfolio",
   ],
   authors: [{ name: SITE.name, url: SITE.url }],
   creator: SITE.name,
@@ -49,7 +49,6 @@ export const metadata: Metadata = {
     title: `${SITE.name} — ${SITE.role}`,
     description: SITE.description,
     images: ["/og-image.png"],
-    creator: "@golamkibria",
   },
   robots: {
     index: true,
@@ -82,7 +81,6 @@ const jsonLd = {
   sameAs: [
     "https://github.com/golamkibria",
     "https://linkedin.com/in/golamkibria",
-    "https://x.com/golamkibria",
   ],
 };
 
