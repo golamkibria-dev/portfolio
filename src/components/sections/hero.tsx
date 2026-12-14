@@ -17,7 +17,7 @@ const item: Variants = {
 
 export function Hero() {
   return (
-    <section className="relative flex min-h-svh items-center overflow-hidden pt-28 pb-20">
+    <section className="relative flex min-h-svh items-center overflow-hidden pt-28 pb-40">
       <ParticleField />
 
       {/* Ambient gradient orbs */}
